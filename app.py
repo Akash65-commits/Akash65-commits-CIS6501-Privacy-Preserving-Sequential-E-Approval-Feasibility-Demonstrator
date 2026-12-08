@@ -294,6 +294,6 @@ def make_server(port=8000, host="0.0.0.0"):
     return ThreadingHTTPServer((host, port), H)
 
 if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 8000)); init(base_url=f"http://localhost:{port}")
+    port = int(os.environ.get("PORT", 8000)); init(base_url=os.environ.get("BASE_URL", f"http://localhost:{port}"))
     print(f"E-Approval demonstrator running at http://localhost:{port}  (Ctrl+C to stop)")
     make_server(port).serve_forever()
