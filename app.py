@@ -290,7 +290,8 @@ class H(BaseHTTPRequestHandler):
                 return self.msg("Approval recorded", "Thank you. Your approval has been recorded and this link can no longer be used.", ok=True)
         self.msg("Not found", "Page not found.", status=404)
 
-def make_server(port=8000, host="127.0.0.1"): return ThreadingHTTPServer((host, port), H)
+def make_server(port=8000, host="0.0.0.0"):
+    return ThreadingHTTPServer((host, port), H)
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 8000)); init(base_url=f"http://localhost:{port}")
