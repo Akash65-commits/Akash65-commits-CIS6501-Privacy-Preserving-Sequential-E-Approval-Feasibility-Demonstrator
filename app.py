@@ -14,7 +14,7 @@ from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A4
 from pypdf import PdfReader, PdfWriter
 
-CFG = dict(data_dir=os.path.join(os.path.dirname(os.path.abspath(__file__)), "data"),
+CFG = dict(data_dir=os.environ.get("DATA_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")),
            base_url="http://localhost:8000", link_ttl_min=60, code_ttl_min=10,
            max_attempts=5, max_pdf_mb=10)
 
